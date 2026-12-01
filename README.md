@@ -61,6 +61,7 @@ The colors are those of VS Code's Light Modern theme and integrated terminal, as
 | `neovim.lua` | Sets LazyVim up with [`Mofiqul/vscode.nvim`](https://github.com/Mofiqul/vscode.nvim) in its light style. |
 | `icons.theme` | `Yaru-blue` icons. |
 | `backgrounds/` | Two 4K (3840×2160) wallpapers: light versions of the faceted geometry and wave ribbons of Focus Dark. Cycle them with `omarchy theme bg next`. |
+| `backgrounds/intros/` | A short intro for each wallpaper, a sweep of light that ends on the still, played when you log in and when you switch to the theme. Turn intros off or on with `omarchy theme bg intro toggle`. |
 
 ## Installing from the repository: Neovim and VS Code
 
