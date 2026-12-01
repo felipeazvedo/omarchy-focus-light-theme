@@ -1,0 +1,36 @@
+mode = "light"
+
+# Palette of the VS Code "Light Modern" theme: UI colors (editor, side bar,
+# borders, selection) and the 16 ANSI colors of the integrated terminal.
+# In a light theme the "dark_*" backgrounds step toward darker surfaces and
+# "dark_foreground" is the dimmed text, following Omarchy's stock light themes.
+
+accent = "#005fb8"
+selection = "#add6ff"
+muted = "#6e7681"
+
+background = "#ffffff"
+dark_background = "#f8f8f8"
+darker_background = "#e8e8e8"
+lighter_background = "#e5e5e5"
+
+foreground = "#3b3b3b"
+dark_foreground = "#616161"
+light_foreground = "#000000"
+bright_foreground = "#000000"
+
+red = "#cd3131"
+yellow = "#949800"
+orange = "#a31515"
+green = "#107c10"
+cyan = "#0598bc"
+blue = "#0451a5"
+magenta = "#bc05bc"
+brown = "#795e26"
+
+bright_red = "#f14c4c"
+bright_yellow = "#b5ba00"
+bright_green = "#14ce14"
+bright_cyan = "#29b8db"
+bright_blue = "#3b8eea"
+bright_magenta = "#d670d6"
