@@ -2,6 +2,8 @@
 
 ![Focus Light on Omarchy](preview.png)
 
+*Neovim in the screenshot uses the optional vscode.nvim plugin; see [VS Code and Neovim](#vs-code-and-neovim).*
+
 An [Omarchy](https://omarchy.org/) theme based on the palette of **Light Modern**, the default light theme of Visual Studio Code. Its dark companion is [Focus Dark](https://github.com/felipeazvedo/omarchy-focus-dark-theme).
 
 > This is an unofficial community theme. It is not affiliated with, sponsored by, or endorsed by Microsoft. Visual Studio Code and VS Code are trademarks of Microsoft Corporation.
@@ -57,27 +59,39 @@ The colors are those of VS Code's Light Modern theme and integrated terminal, as
 |---|---|
 | `colors.toml` | The palette, marked `mode = "light"`. Omarchy generates the colors for the terminal, Hyprland, the bar, btop and other apps from it. The ANSI colors are the light defaults of the VS Code integrated terminal. |
 | `vscode-theme.json` | The complete Light Modern theme (UI and syntax colors), with its Light+ and Light (Visual Studio) inheritance resolved into a single file. |
-| `vscode.json` | Points VS Code to the built-in `Default Light Modern` theme, with no extension to install. |
-| `neovim.lua` | Sets LazyVim up with [`Mofiqul/vscode.nvim`](https://github.com/Mofiqul/vscode.nvim) in its light style. |
 | `icons.theme` | `Yaru-blue` icons. |
 | `backgrounds/` | Two 4K (3840×2160) wallpapers: light versions of the faceted geometry and wave ribbons of Focus Dark. Cycle them with `omarchy theme bg next`. |
 | `backgrounds/intros/` | A short intro for each wallpaper, a sweep of light that ends on the still, played when you log in and when you switch to the theme. Turn intros off or on with `omarchy theme bg intro toggle`. |
 
-## Installing from the repository: Neovim and VS Code
+## VS Code and Neovim
 
-For security, Omarchy ignores `neovim.lua` and `vscode.json` in themes installed from a git repository, because those files run code or install extensions. In practice:
+- **VS Code** uses the theme Omarchy builds from `vscode-theme.json`, listed as "Omarchy" in the theme picker, with the same colors as Light Modern.
+- **Neovim** uses a theme Omarchy generates from the palette in `colors.toml`. Omarchy builds the Neovim colors of every installed theme with its own plugin, aether.nvim, and a theme installed from a repository can't pick another one. Code is highlighted with the terminal colors, so it doesn't look like Light Modern.
 
-- **VS Code** gets the theme generated from this repo's `vscode-theme.json` (listed as "Omarchy" in the theme picker), which has the same colors as Light Modern. Nothing to do.
-- **Neovim** gets a generic theme generated from `colors.toml`. For the VS Code look, add the plugin yourself in `~/.config/nvim/lua/plugins/vscode.lua` with the contents of this repo's [`neovim.lua`](neovim.lua).
+For VS Code's highlighting in Neovim, save the file below as `~/.config/nvim/lua/plugins/vscode.lua`. It installs [`Mofiqul/vscode.nvim`](https://github.com/Mofiqul/vscode.nvim) and switches Neovim to it whenever the Omarchy theme is Focus Dark or Focus Light, both when Neovim starts and when you switch themes. Other themes are left alone.
 
-### Using the theme from a local clone
+```lua
+-- Use vscode.nvim whenever the Omarchy theme is Focus Dark or Focus Light.
+local styles = { ["focus-dark"] = "dark", ["focus-light"] = "light" }
 
-If you keep the theme in your own clone, don't clone it inside `~/.config/omarchy/themes/`: the `.git` folder makes Omarchy treat it as a third-party theme and ignore the files above. Clone it elsewhere and create a symbolic link. Through the link, Omarchy treats the theme as your own and uses every file:
+vim.api.nvim_create_autocmd("ColorScheme", {
+  pattern = "aether",
+  callback = function()
+    local file = io.open(vim.fn.expand("~/.local/state/omarchy/current/theme.name"))
+    local style = file and styles[file:read("*l")]
+    if file then file:close() end
+    if style then
+      vim.schedule(function()
+        require("vscode").setup({ style = style })
+        vim.cmd.colorscheme("vscode")
+      end)
+    end
+  end,
+})
 
-```bash
-git clone https://github.com/felipeazvedo/omarchy-focus-light-theme ~/src/omarchy-focus-light-theme
-ln -s ~/src/omarchy-focus-light-theme ~/.config/omarchy/themes/focus-light
-omarchy theme set focus-light
+return {
+  { "Mofiqul/vscode.nvim", lazy = true },
+}
 ```
 
 ## License
